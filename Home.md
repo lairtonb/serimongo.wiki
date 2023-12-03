@@ -44,11 +44,11 @@ In your user-secrets file for this project, add the credentials in this format:
 
 ```json
 {
-  "ApplicationOptions": {
-    "ConnectionInfo": {
-      "ConnectionString": "mongodb://user:pass@localhost:27017?authSource=applogs"
-    }
-  }
+    "ApplicationOptions": {
+        "ConnectionInfo": {
+            "ConnectionString": "mongodb://user:pass@localhost:27017?authSource=applogs"
+        }
+    }
 }
 ```
 
@@ -59,9 +59,9 @@ In your user's `secrets.json` file for this sample, add the credentials in this 
 
 ```json
 {
-  "ConnectionStrings": {
-    "BaseLog": "mongodb://user:pass@localhost:27017/applogs?authSource=applogs"
-  }
+    "ConnectionStrings": {
+        "BaseLog": "mongodb://user:pass@localhost:27017/applogs?authSource=applogs"
+    }
 }
 ```
 
