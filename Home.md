@@ -43,6 +43,7 @@ To edit your user-secrets, in Visual Studio 2022, you can right-click the respec
 In your user-secrets file for this project, add the credentials in this format:
 
 ```json
+{
   "ApplicationOptions": {
     "ConnectionInfo": {
       "ConnectionString": "mongodb://user:pass@localhost:27017?authSource=applogs"
