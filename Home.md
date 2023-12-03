@@ -15,7 +15,8 @@ Please ensure that you have at least the mandatory pre-requites. We strongly rec
 - A Mongo DB instance 
  
 > **Note:**
-> Mondo DB change streams are optional, but for the tail functionality to work, then it must be configured. If you use the included docker composer file, this can be set up automatically.
+> Mondo DB change streams are optional, but for the tail functionality to work, then it must be configured. 
+> If you use the included docker composer file, this can be set up automatically.
 
 ### Recommended
 
