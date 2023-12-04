@@ -12,7 +12,7 @@ Please ensure that you have at least the mandatory pre-requites. We strongly rec
 
 - .Net SDK 8
 - Node.js (tested with Node v18+)
-- A Mongo DB instance 
+- A Mongo DB instance (the included docker composer file can help with this requirement)
  
 > **Note:**
 > Mondo DB change streams are optional, but for the tail functionality to work, then it must be configured. 
@@ -39,7 +39,7 @@ All the three projects are prepared to read Mongo DB connection strings locally 
 
 To edit your user-secrets, in Visual Studio 2022, you can right-click the respective project and select the `Manage User Secrets` menu option.
 
-#### SeriMongo.Server
+### SeriMongo.Server
 
 In your user-secrets file for this project, add the credentials in this format:
 
@@ -54,7 +54,7 @@ In your user-secrets file for this project, add the credentials in this format:
 ```
 
 Off course, use the `user-name`, `password` and `port` that matches your environment.
-#### Serilog.Sinks.MongoDB.Sample
+### Serilog.Sinks.MongoDB.Sample
 
 In your user's `secrets.json` file for this sample, add the credentials in this format, required by the `Serilog.Sinks.MongoDB` library:
 
@@ -66,7 +66,7 @@ In your user's `secrets.json` file for this sample, add the credentials in this 
 }
 ```
 
-#### SeriMongo.WebUI.Angular
+### SeriMongo.WebUI.Angular
 
 This project can be executed from Visual Studio or VS Code in the same manner, just by hitting F5. 
 
@@ -209,3 +209,57 @@ docker-compose -p serimongo -f docker-compose.yml up -d --no-deps --build serimo
 1. Navigate to the project directory in your terminal.
 2. Run the command `dotnet run`.
 
+## Troubleshooting
+
+### Issue: Port Conflicts
+
+#### Symptom:
+
+- Error message indicating that a port is already in use.
+
+#### Solution:
+
+- Check if the port specified in Docker Compose or Dockerfile is being used by another process. You can use `netstat` (Windows) or `lsof -i :<port>` (Linux/Mac) to identify if the port is occupied.
+- Change the port in the Docker Compose file and the corresponding application's configuration (like `appsettings.json`, `launchsettings.json`, or Angular's `proxy.conf.json`).
+
+### Issue: Docker Build Failures
+
+#### Symptom
+
+- Errors during image building.
+
+#### Solution
+
+- Ensure all required files are present and correctly referenced in the Dockerfile.
+- Check for syntax errors in Dockerfile.
+- Ensure network connectivity for downloading dependencies.
+
+### Issue: Database Connection Errors
+
+#### Symptom
+
+- Application fails to connect to the MongoDB database.
+
+#### Solution
+
+- Verify the MongoDB service is running and accessible.
+- Check the connection strings in `.env` file and user secrets.
+- Ensure the port and host in connection strings match those in Docker Compose and MongoDB configuration.
+
+### Issue: Application Not Updating
+
+#### Symptom
+
+- Changes in the source code do not reflect in the running application.
+
+#### Solution
+
+- Rebuild the Docker image using `docker-compose up -d --no-deps --build <service-name>`.
+
+### General Tips
+
+- Check logs of Docker containers for specific error messages.
+- Make sure Docker and Docker Compose are updated to the latest versions.
+- Restart Docker service to resolve issues related to Docker daemon.
+
+It is difficult to try to anticipate all problems that can occur, and the exact solutions may vary based on the specific configurations and environments. If you still find issues please open another issue.
