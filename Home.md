@@ -1,7 +1,5 @@
 Welcome to the serimongo wiki!
 
-[[_TOC_]]
-
 # Detailed Instructions
 
 This guide provides instructions on how to run the project in different environments.
