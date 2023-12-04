@@ -1,7 +1,5 @@
 Welcome to the serimongo wiki!
 
-<<Navigation()>>
-
 # Detailed Instructions
 
 This guide provides instructions on how to run the project in different environments.
